@@ -1,0 +1,18 @@
+@media (max-width:600px){
+  .title{flex-direction:column;align-items:center;font-size:clamp(2.6rem,17.5vw,5rem)}
+  .hanger{padding-top:96px}
+  .thread{height:76px}.bauble{top:46px}.vthread{top:64px;height:40px}
+  .panel{padding:22px 16px;border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  h2{font-size:1.2rem}
+  .btn.big{font-size:1rem;padding:12px 14px}
+  .fab{width:50px;height:50px}
+  .volume{width:150px}
+  /* Sur téléphone, le panneau se replie après quelques secondes. */
+  .playing .volume{display:none}
+  .playing.peek .volume{display:flex}
+  .playing #app{padding-bottom:110px}
+}
+/* Grands écrans : les vœux tombent sur les côtés, sans couvrir le message */
+@media (min-width:1120px){ .wish-zone{display:none!important} .title{font-size:min(6.8vw,7.5rem)} }
+@media (min-width:1600px){ body{font-size:1.1rem} .title{font-size:min(6.8vw,8.5rem)} .wish-card{width:270px} }
+@media (max-height:560px){ .gift-box{width:30vh} .gate h2{font-size:2rem} .gate .hint,.gate-kicker{display:none} }

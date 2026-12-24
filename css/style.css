@@ -1,0 +1,152 @@
+@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(../assets/fonts/cinzel-decorative-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(../assets/fonts/cinzel-decorative-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../assets/fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../assets/fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Vibes;font-display:swap;src:url(../assets/fonts/great-vibes-latin-400-normal.woff2) format("woff2")}
+
+:root{--red:#C62828;--green:#0B6B3A;--gold:#FFD700;--white:#fff;--night:#07152E;--deep:#780D19}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--white);min-height:100vh;overflow-x:hidden;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60% 45% at 15% 20%,rgba(11,107,58,.45),transparent 70%),
+  radial-gradient(55% 45% at 90% 35%,rgba(120,13,25,.55),transparent 70%),
+  radial-gradient(80% 50% at 50% 110%,rgba(255,215,0,.16),transparent 70%),
+  linear-gradient(180deg,#030a1a,var(--night) 45%,#102a55)}
+#sky,#front{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-1}
+#front{z-index:40}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{display:flex;flex-direction:column;align-items:center;padding:0 16px 110px}
+
+/* Titre suspendu */
+.hero{width:100%;display:flex;justify-content:center;margin-bottom:28px}
+.hanger{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:118px;transform-origin:50% 0}
+.thread{position:absolute;top:-20px;left:50%;width:1px;height:98px;background:linear-gradient(#ffffff55,var(--gold))}
+.bauble{position:absolute;top:68px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,var(--gold) 45%,#8a6d00);box-shadow:0 0 18px var(--gold)}
+.vthread{position:absolute;top:86px;left:15%;width:70%;height:42px;background:var(--gold);opacity:.8;
+  clip-path:polygon(50% 0,100% 96%,99.6% 100%,50% 4%,.4% 100%,0 96%)}
+.title{font-family:Cinzel,Georgia,serif;font-weight:900;font-size:clamp(3rem,10vw,7.5rem);line-height:1.08;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.35em}
+.word{display:inline-flex;white-space:nowrap}
+.letter-c{position:relative;display:inline-block}
+.letter-c>i{font-style:normal;position:relative;display:block;color:transparent;
+  background:linear-gradient(105deg,#c99a00 0%,#FFD700 30%,#fffbe0 45%,#FFD700 60%,#b8860b 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+.letter-c::before{content:attr(data-c);position:absolute;inset:0;color:transparent;text-shadow:0 0 18px rgba(255,200,40,.75),0 8px 14px rgba(0,0,0,.6)}
+.name-plate{font-family:Vibes,cursive;font-size:clamp(2.8rem,9vw,5.5rem);line-height:1.25;margin-top:6px;padding:0 .6em;max-width:92vw;overflow-wrap:anywhere;text-align:center;
+  text-shadow:0 0 12px var(--red),0 0 30px var(--red),0 3px 6px #000}
+
+/* Panneaux */
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,215,0,.35);border-radius:24px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.panel{width:100%;max-width:620px;padding:30px}
+h2{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:1.45rem;text-align:center;line-height:1.35}
+.sub{text-align:center;margin:10px 0 20px;opacity:.9}
+input[type=text],textarea{width:100%;font:inherit;font-size:1rem;color:var(--white);background:rgba(3,10,26,.65);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#b9c4dc}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+fieldset{border:0;border-top:1px solid rgba(255,215,0,.3);margin:18px 0;padding-top:16px;min-width:0}
+legend{font-weight:800;font-size:1.05rem;float:left;width:100%}
+legend+*{clear:both}
+.hint{font-size:.9rem;opacity:.8;margin:6px 0 10px}
+.counter{font-size:.82rem;opacity:.75}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between;margin-top:8px}
+.center{justify-content:center;text-align:center}
+.wrap{flex-wrap:wrap}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font:inherit;font-size:.8rem;color:#fff;background:rgba(11,107,58,.55);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 12px;cursor:pointer}
+.error{color:#ffb4b4;font-size:.9rem;min-height:1.2em;margin-top:4px}
+.wish-list{list-style:none;display:grid;gap:8px}
+.wish-list li{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.95);color:var(--night);border-radius:14px;padding:8px 8px 8px 14px;border-left:6px solid var(--red)}
+.wish-list li:nth-child(even){border-left-color:var(--green)}
+.wish-list p{flex:1;min-width:0;overflow-wrap:anywhere}
+.wish-list input{flex:1;min-width:0;color:var(--night)!important;background:#fff!important;border-color:var(--green)!important;padding:8px 10px!important}
+.icon{width:42px;height:42px;flex:none;border:0;border-radius:10px;background:#eef1f8;cursor:pointer;font-size:1.05rem}
+
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:48px;padding:12px 22px;font:inherit;font-weight:800;border-radius:99px;border:1px solid transparent;cursor:pointer;text-decoration:none;color:#fff;text-align:center;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.gold{color:#3b2500;background:linear-gradient(100deg,#f5b800,#FFD700 40%,#fff1a0 50%,#FFD700 60%,#f5b800);background-size:250% 100%;box-shadow:0 6px 26px rgba(255,215,0,.4)}
+.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.wa{background:var(--green);box-shadow:0 6px 20px rgba(11,107,58,.5)}
+.link{background:none;text-decoration:underline}
+.big{font-size:1.12rem;width:100%;margin-top:8px}
+
+.modal{margin:auto;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:26px;color:#fff;text-align:center}
+.modal.glass{background:linear-gradient(160deg,#132c5c,#07152E)}
+.modal::backdrop{background:rgba(2,6,18,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#shareInfo{margin:8px 0 12px}
+#link{font-size:.82rem;word-break:break-all;resize:none}
+.stack{display:grid;gap:10px;margin-top:14px}
+.warn{margin-top:10px;font-size:.88rem;color:#ffe08a}
+.status{min-height:1.5em;margin-top:8px;font-weight:800;color:#8dffbc}
+
+/* Cadeau d'accueil */
+.gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:20px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 55%,rgba(31,62,120,.82),rgba(7,21,46,.94))}
+.gate h2{font-family:Vibes,cursive;font-weight:400;font-size:clamp(2.4rem,9vw,4.2rem);color:var(--gold);overflow-wrap:anywhere;max-width:100%}
+.gate-kicker{font-weight:800;letter-spacing:.04em}
+.gate .btn{width:auto;min-width:260px}
+.gift-box{width:min(250px,62vw,36vh);margin:6px 0 10px}
+.gift-box svg{width:100%;overflow:visible}
+
+/* Lettre */
+.letter{text-align:center;font-size:1.06rem}
+.letter p{margin-bottom:14px}
+.letter .hoho{font-family:Cinzel,serif;font-weight:700;font-size:1.5rem;color:var(--gold)}
+.letter .greeting{font-family:Cinzel,serif;font-weight:900;font-size:1.35rem;overflow-wrap:anywhere}
+.letter .sign{font-family:Vibes,cursive;font-size:1.9rem;line-height:1.3;overflow-wrap:anywhere}
+.who{color:var(--gold);text-shadow:0 0 14px rgba(255,215,0,.8)}
+
+/* Pluie de vœux */
+.rain{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.wish-zone{position:relative;width:100%;max-width:620px;height:min(400px,52vh);min-height:270px;overflow:hidden;margin-bottom:16px}
+.wish-card{position:absolute;top:0;left:0;pointer-events:auto;font:inherit;font-weight:800;font-size:.95rem;line-height:1.4;width:230px;padding:22px 16px 14px;border:0;border-radius:16px;cursor:pointer;overflow-wrap:anywhere;will-change:transform,opacity}
+.wish-card::before{content:"💌";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:1.5rem}
+.wish-card::after{content:"✦  ♥  ✦";display:block;margin-top:4px;font-size:.72rem;opacity:.75}
+.c0{background:linear-gradient(150deg,#fff3a6,#FFD700);color:#3b2500;box-shadow:0 0 26px rgba(255,215,0,.6)}
+.c1{background:linear-gradient(150deg,#fff,#e8eefc);color:var(--night);box-shadow:0 0 26px rgba(255,255,255,.5)}
+.c2{background:linear-gradient(150deg,#d83b3b,var(--deep));color:#fff;box-shadow:0 0 26px rgba(198,40,40,.7)}
+.c3{background:linear-gradient(150deg,#128a4c,#07492a);color:#fff;box-shadow:0 0 26px rgba(28,190,110,.55)}
+.wish-card.bubble{border-radius:46% / 40%;padding:30px 26px 20px;border:2px solid rgba(255,255,255,.75)}
+.wish-card.held{z-index:2;filter:brightness(1.12)}
+.wish-open{background:linear-gradient(170deg,#fffdf4,#ffefc0);color:var(--night);border:3px solid var(--gold);border-radius:24px;box-shadow:0 0 70px rgba(255,215,0,.6)}
+.wish-icon{font-size:2.8rem}
+#wishText{margin:14px 0 20px;font-size:1.3rem;font-weight:800;overflow-wrap:anywhere}
+#wishText p+p{margin-top:14px;padding-top:14px;border-top:1px dashed #c9a400}
+.static-wishes{list-style:none;display:grid;gap:10px;margin-top:20px}
+.static-wishes li{padding:14px;border-radius:14px;overflow-wrap:anywhere;font-weight:800;text-align:center}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.modes input{position:absolute;opacity:0}
+.modes span{display:flex;align-items:center;justify-content:center;height:100%;min-height:48px;padding:8px;text-align:center;font-weight:800;font-size:.92rem;border:1px solid rgba(255,255,255,.35);border-radius:14px;cursor:pointer}
+.modes input:checked+span{background:var(--gold);color:#3b2500;border-color:var(--gold)}
+.modes input:focus-visible+span{outline:3px solid #fff}
+.credit{display:grid;justify-items:center;gap:8px;margin-top:28px;font-size:.9rem;text-align:center}
+.credit strong{color:var(--gold)}
+.mini{font:inherit;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px;margin:6px 0;cursor:pointer}
+.yt a{color:var(--gold)}
+
+.sound-hint{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:45;width:max-content;max-width:92vw;padding:8px 16px;border-radius:99px;background:var(--gold);color:#3b2500;font-weight:800;font-size:.9rem;text-align:center;box-shadow:0 6px 20px #0008;pointer-events:none}
+.left{flex-direction:column}
+
+.wa-icon{width:26px;height:26px;flex:none}
+.extra{margin-top:14px;font-size:.85rem;opacity:.85}
+.extra a,.extra button{font:inherit;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 2px}
+
+#songList{width:100%;background:#132c5c}
+
+/* Boutons flottants */
+#gate:not([hidden]) ~ .dock .volume{display:none}
+.dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px}
+.left{left:14px}.right{right:14px}
+.fab{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:rgba(7,21,46,.88);color:#fff;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px #0008}
+.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:4px;height:7px;background:var(--gold);border-radius:2px}
+.volume{display:none;flex-direction:column;padding:8px 14px;border-radius:16px;font-size:.75rem;background:rgba(7,21,46,.92);width:190px}
+.volume input{width:100%;accent-color:var(--gold);height:28px}
+.playing .volume{display:flex}
+
+/* Laisse la place de faire défiler le bas de page au-dessus du panneau de musique */
+.playing #app{padding-bottom:240px}

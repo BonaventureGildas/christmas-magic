@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Magie de Noël ✨ Offre une surprise</title>
+  <meta name="description" content="Crée une carte de Noël animée et personnalisée, avec tes vœux qui tombent du ciel.">
+  <meta name="author" content="Gild_13">
+  <meta name="theme-color" content="#07152E">
+  <!-- Aperçu des liens partagés : après mise en ligne, mets l'adresse COMPLÈTE dans og:image (voir README) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christmas-magic-gild13.netlify.app/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="🎁 Une surprise de Noël t'attend !">
+  <meta property="og:description" content="Ouvre-la : de la magie, de la musique et des vœux rien que pour toi.">
+  <meta property="og:image" content="https://christmas-magic-gild13.netlify.app/assets/images/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- Grand message suspendu -->
+    <header id="hero" class="hero" hidden>
+      <div class="hanger">
+        <span class="thread" aria-hidden="true"></span>
+        <span class="bauble" aria-hidden="true"></span>
+        <span class="vthread" aria-hidden="true"></span>
+        <h1 class="title" id="title" aria-label="Joyeux Noël"></h1>
+        <p class="name-plate" id="namePlate" hidden></p>
+      </div>
+    </header>
+
+    <!-- Créateur -->
+    <section id="creator" class="glass panel" hidden>
+      <h2>Offre un peu de magie à quelqu'un ! 🎁</h2>
+      <p class="sub">Crée une surprise de Noël personnalisée et partage-la avec les personnes qui comptent pour toi.</p>
+      <form id="form" novalidate>
+        <div class="modes" role="radiogroup" aria-label="Pour qui ?">
+          <label><input type="radio" name="mode" value="one" checked><span>🎁 Une personne</span></label>
+          <label><input type="radio" name="mode" value="all"><span>👨‍👩‍👧‍👦 Plusieurs personnes</span></label>
+        </div>
+        <p class="hint" id="allHint" hidden>Un seul lien, sans prénom : envoie-le à autant de personnes ou de groupes que tu veux.</p>
+        <div id="nameBlock">
+        <label for="name" class="sr-only">Prénom du destinataire</label>
+        <input id="name" type="text" maxlength="40" autocomplete="off" placeholder="Entre le prénom de ton destinataire..." aria-describedby="nameError">
+        <p class="error" id="nameError" role="alert"></p>
+        </div>
+
+        <fieldset>
+          <legend>Quels vœux souhaites-tu lui envoyer ? 💌</legend>
+          <p class="hint">Écris quelques mots doux, des souhaits ou des petits messages que tu aimerais voir tomber du ciel pour cette personne. <em>(facultatif)</em></p>
+          <label for="wish" class="sr-only">Ton vœu</label>
+          <textarea id="wish" rows="2" maxlength="150" placeholder="Que tous tes rêves deviennent réalité..."></textarea>
+          <div class="row between">
+            <span class="counter"><span id="chars">0</span>/150 · <span id="count">0</span>/10 vœux</span>
+            <button type="button" class="btn ghost" id="addWish">+ Ajouter un vœu</button>
+          </div>
+          <div class="ideas" id="ideas" aria-label="Idées de vœux"></div>
+          <p class="error" id="wishError" role="alert"></p>
+          <ul id="wishList" class="wish-list"></ul>
+        </fieldset>
+
+        <button class="btn gold big" type="submit">✨ Créer ma surprise magique</button>
+      </form>
+    </section>
+
+    <!-- Destinataire -->
+    <div id="wishZone" class="wish-zone" hidden></div>
+    <section id="recipient" class="glass panel" hidden>
+      <article id="letter" class="letter"></article>
+      <p class="error center" id="linkError" role="alert"></p>
+      <div class="row center wrap">
+        <button type="button" class="btn ghost" id="readWishes" hidden></button>
+        <button type="button" class="btn gold" id="sendOther">✨ Envoyer cette magie à quelqu'un d'autre</button>
+      </div>
+      <ul id="staticWishes" class="static-wishes" hidden></ul>
+    </section>
+    <footer id="credit" class="credit">
+      <p>© 2026 <strong>Gild_13</strong> · Tous droits réservés</p>
+      <a class="btn wa" id="contact" target="_blank" rel="noopener">💬 Féliciter le créateur</a>
+    </footer>
+  </main>
+
+  <!-- Écran cadeau -->
+  <div id="gate" class="gate" hidden>
+    <p class="gate-kicker">Une surprise est arrivée…</p>
+    <h2 id="gateTitle">Elle est pour toi !</h2>
+    <div class="gift-box" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <ellipse cx="110" cy="204" rx="86" ry="10" fill="#000" opacity=".35"/>
+        <rect class="rays" x="40" y="86" width="140" height="10" rx="5" fill="#fff3a8"/>
+        <g class="base"><rect x="38" y="92" width="144" height="108" rx="10" fill="#C62828"/><rect x="38" y="92" width="144" height="18" fill="#780D19"/><rect x="96" y="92" width="28" height="108" fill="#FFD700"/></g>
+        <g class="lid"><rect x="28" y="66" width="164" height="34" rx="8" fill="#e0393b"/><rect x="96" y="66" width="28" height="34" fill="#ffe766"/>
+          <path d="M108 66C70 20 40 40 62 58c12 10 32 8 46 8zM112 66c38-46 68-26 46-8-12 10-32 8-46 8z" fill="#FFD700" stroke="#b8960a" stroke-width="3"/><circle cx="110" cy="64" r="11" fill="#ffe766"/></g>
+      </svg>
+    </div>
+    <button type="button" class="btn gold big" id="open">Ouvrir ma surprise 🎁</button>
+    <p class="hint">Monte le son 🔊</p>
+  </div>
+
+  <div id="rain" class="rain"></div>
+  <p id="soundHint" class="sound-hint" hidden>🔊 Touche l'écran pour lancer le son</p>
+  <canvas id="front" aria-hidden="true"></canvas>
+
+  <div class="dock left">
+    <button type="button" class="fab" id="calm" aria-pressed="false"></button>
+    <button type="button" class="fab" id="fx" aria-pressed="true"></button>
+  </div>
+  <div class="dock right">
+    <div class="volume glass" id="volumeBox">
+      <label for="volume" class="sr-only">Volume</label>
+      <input type="range" id="volume" min="0" max="100" value="55">
+      <span id="track" aria-live="polite"></span>
+      <label for="songList" class="sr-only">Choisir une chanson</label>
+      <select id="songList" class="mini"></select>
+      <button type="button" class="mini" id="nextSong">⏭ Chanson suivante</button>
+    </div>
+    <button type="button" class="fab" id="music" aria-pressed="false" aria-label="Démarrer la musique">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <dialog id="shareDialog" class="glass modal" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">Ta surprise est prête ! 🎉</h2>
+    <p id="shareInfo"></p>
+    <label for="link" class="sr-only">Lien personnalisé</label>
+    <textarea id="link" rows="3" readonly></textarea>
+    <p class="warn" id="localWarn" hidden>⚠️ Le site n'est pas encore en ligne : ce lien ne sera <strong>pas cliquable</strong> et ne s'ouvrira pas chez les autres. Mets le dossier en ligne (voir README).</p>
+    <div class="stack">
+      <a class="btn wa big" id="whatsapp" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Partager sur WhatsApp</a>
+      <button type="button" class="btn ghost" id="copy">📋 Copier le lien</button>
+    </div>
+    <p class="extra"><a id="preview" target="_blank" rel="noopener">Voir l'aperçu</a> · <button type="button" id="again">Créer une nouvelle surprise</button></p>
+    <p class="status" id="copyStatus" role="status"></p>
+  </dialog>
+
+  <dialog id="wishDialog" class="modal wish-open" aria-labelledby="wishTitle">
+    <p class="wish-icon" aria-hidden="true">💌</p>
+    <h2 id="wishTitle">Un vœu pour toi</h2>
+    <div id="wishText"></div>
+    <button type="button" class="btn gold" id="closeWish">Continuer la fête 🎉</button>
+  </dialog>
+
+  <noscript><p style="padding:2em;text-align:center">Active JavaScript pour découvrir la magie de Noël 🎄</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/sharing.js"></script>
+  <script src="js/personalization.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

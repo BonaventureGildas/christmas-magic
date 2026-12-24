@@ -1,0 +1,53 @@
+.hanger{animation:sway 6s ease-in-out infinite}
+.title{animation:float 4.5s ease-in-out infinite}
+.letter-c{opacity:0;animation:drop .8s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(var(--i) * 90ms)}
+.letter-c>i{animation:shine 4s linear infinite;animation-delay:calc(var(--i) * 110ms)}
+.name-plate{animation:appear 1.2s 1.1s both,float 3.6s 2.3s ease-in-out infinite}
+.sound-hint{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 24px 6px rgba(255,215,0,.8)}}
+.bauble{animation:twinkle 2.4s ease-in-out infinite}
+.gold{animation:shine 3.5s linear infinite}
+.panel{animation:appear .9s .5s both}
+.letter p{opacity:0;animation:appear .9s forwards}
+.letter p:nth-child(1){animation:pop .8s .9s forwards}
+.letter p:nth-child(2){animation-delay:1.6s}
+.letter p:nth-child(3){animation:slideL .9s 2.4s forwards}
+.letter p:nth-child(4){animation:slideR .9s 3.2s forwards}
+.letter p:nth-child(5){animation-delay:4s}
+.letter p:nth-child(6){animation:pop .8s 4.8s forwards}
+.modal[open]{animation:pop .45s}
+.gift-box{animation:float 3s ease-in-out infinite}
+.gift-box svg{animation:wiggle 2.6s ease-in-out infinite}
+.lid,.rays{transform-box:fill-box;transform-origin:center}
+.rays{opacity:0}
+.opening .gift-box svg{animation:shake .5s 2}
+.opening .lid{animation:lid .8s 1s cubic-bezier(.3,.7,.4,1) forwards}
+.opening .rays{animation:rays .9s 1s forwards}
+.gate.leaving{animation:leave .7s forwards;pointer-events:none}
+.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+.playing .eq i:nth-child(2){animation-delay:-.5s}
+.playing .eq i:nth-child(3){animation-delay:-.2s}
+.playing .eq i:nth-child(4){animation-delay:-.65s}
+.playing #music{animation:ring 1.6s infinite}
+
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.018)}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-25deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:150% 0}to{background-position:-150% 0}}
+@keyframes twinkle{50%{box-shadow:0 0 34px 6px var(--gold)}}
+@keyframes appear{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}70%{transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}84%{transform:rotate(5deg)}92%{transform:rotate(-2deg)}}
+@keyframes shake{25%{transform:rotate(-10deg) scale(1.05)}75%{transform:rotate(10deg) scale(1.05)}}
+@keyframes lid{to{transform:translateY(-130px) rotate(-28deg);opacity:0}}
+@keyframes rays{30%{opacity:1}to{opacity:0;transform:scale(5,14)}}
+@keyframes leave{to{opacity:0;transform:scale(1.15)}}
+@keyframes eq{to{height:22px}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,215,0,.7)}100%{box-shadow:0 0 0 16px rgba(255,215,0,0)}}
+
+/* Animations réduites (choix de l'utilisateur ou préférence système) */
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm .letter-c,.calm .letter p{opacity:1}
+.calm .letter-c>i{background-position:50% 0}
